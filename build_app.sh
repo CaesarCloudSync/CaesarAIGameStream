@@ -1,5 +1,6 @@
 #!/bin/bash
 repo_location="us-central1-docker.pkg.dev"
+project_id="caesaraiapis"
 artifact_repo="palondomus"
 image="caesaraigamestream"
 
@@ -9,13 +10,13 @@ newv=$(head -c 32 /dev/urandom | sha256sum | cut -d' ' -f1)
 gcloud auth application-default login
 
 
-export FULL_IMAGE="$repo_location/$artifact_repo/$image:$newv"
+export FULL_IMAGE="$repo_location/$project_id/$artifact_repo/$image:$newv"
 export IMAGE=$image
 export NEWV=$newv
 
 # Push Docker
 docker compose build
-docker push $repo_location/$artifact_repo/$image:$newv
+docker push $repo_location/$project_id/$artifact_repo/$image:$newv
 
 
 export TF_VAR_image="$artifact_repo/$image:$newv"
