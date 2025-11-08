@@ -13,52 +13,27 @@ resource "google_cloud_run_service" "game_stream_app" {
       containers {
         image = var.image
 
-        # Mount secret
-        volume_mounts {
-          name       = "igdb-client-id-key"
-          mount_path = "/secrets/igdb-client-id-key"
-        }
 
-        # Tell the game_stream_app where credentials are
         env {
-          name  = "IGDB_CLIENT_ID"
-          value = "/secrets/igdb-client-id-key/latest"
-        }
-
-
-        # Mount secret
-        volume_mounts {
-          name       = "igdb-secret-id-key"
-          mount_path = "/secrets/igdb-secret-id-key"
-        }
-
-        # Tell the game_stream_app where credentials are
-        env {
-          name  = "IGDB_CLIENT_SECRET"
-          value = "/secrets/igdb-secret-id-key/latest"
-        }
-      }
-
-      volumes {
-        name = "igdb-client-id-key"
-        secret {
-          secret_name = var.igdb_client_id 
-          items {
-            key  = "latest"
-            path = "latest"
+            name = "IGDB_CLIENT_ID"
+            value_from {
+              secret_key_ref {
+                name = var.igdb_client_id
+                key  = "latest"
+              }
+            }
           }
-        }
-      }
-      volumes {
-        name = "igdb-secret-id-key"
-        secret {
-          secret_name = var.igdb_secret_id
-          items {
-            key  = "latest"
-            path = "latest"
+          env {
+            name = "IGDB_CLIENT_SECRET"
+            value_from {
+              secret_key_ref {
+                name = var.igdb_secret_id
+                key  = "latest"
+              }
+            }
           }
-        }
-      }
+
+    }
     }
   }
 

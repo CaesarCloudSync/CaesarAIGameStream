@@ -27,9 +27,9 @@ terraform plan
 terraform apply -auto-approve
 cd ..
 # Push Github
-#git add .
-#git commit -m "$1"
-#git push origin -u main:main
+git add .
+git commit -m "$1"
+git push origin -u main:main
 
 docker compose up
 

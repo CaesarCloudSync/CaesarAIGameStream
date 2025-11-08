@@ -1,7 +1,8 @@
 import os
 from enum import Enum
 from pydantic import BaseModel
-
+from dotenv import load_dotenv
+load_dotenv("CaesarAIGameConstants/.env")  # Load environment variables from .env file
 
 
 class CaesarAIGameConstants:
