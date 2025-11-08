@@ -16,10 +16,10 @@ export NEWV=$newv
 
 # Push Docker
 docker compose build
-docker push $repo_location/$project_id/$artifact_repo/$image:$newv
+docker push $FULL_IMAGE
 
 internal_gcp_image="$artifact_repo/$image:$newv"
-export TF_VAR_image=
+export TF_VAR_image=$FULL_IMAGE
 cd deployment
 # Terraform Push Google Cloud
 terraform init
@@ -27,9 +27,9 @@ terraform plan
 terraform apply -auto-approve
 cd ..
 # Push Github
-git add .
-git commit -m "$1"
-git push origin -u main:main
+#git add .
+#git commit -m "$1"
+#git push origin -u main:main
 
 docker compose up
 
