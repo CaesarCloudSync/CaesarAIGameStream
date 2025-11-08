@@ -19,6 +19,10 @@ variable "service_account_email" {
   type = string
 }
 
-variable "secret_id" {
+variable "igdb_client_id" {
+  type = string
+}
+
+variable "igdb_secret_id" {
   type = string
 }

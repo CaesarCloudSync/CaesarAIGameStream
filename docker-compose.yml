@@ -1,11 +1,11 @@
 services:
-  gamestreaming:
-    container_name: caesaraigamestream
-    build: .
-    restart: unless-stopped
-    env_file:
-      - .env
+  web:
+    image: ${FULL_IMAGE}
+    container_name: ${IMAGE}  # Replace / with - for container name
+    build:
+      context: .
     ports:
-      - "8083:8083"
-    volumes:
-      - .:/app   
+      - "8080:8080"
+    stdin_open: true   # equivalent to -it
+    tty: true          # equivalent to -it
+    restart: unless-stopped

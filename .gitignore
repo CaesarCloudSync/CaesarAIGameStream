@@ -6,4 +6,4 @@ terraform.tfstate.backup
 .env
 venv
 service_account.json
-terraform.tfvars
+deployment/terraform.tfvars

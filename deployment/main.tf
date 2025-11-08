@@ -20,7 +20,10 @@ module "service_accounts" {
   source          = "./modules/service_accounts"
   project_id      = var.project_id
   key_file_path   =  var.key_file_path
-  secret_id       =  var.secret_id
+  igdb_client_id =  var.igdb_client_id
+  igdb_secret_id = var.igdb_secret_id
+  igdb_client_id_data = var.igdb_client_id_data
+  igdb_client_secret_data = var.igdb_client_secret_data
 }
 
 
@@ -34,7 +37,8 @@ module "cloud_run" {
   service_name          = var.service_name
   region                = var.region
   image                 = var.image
-  service_account_email = module.service_accounts.cloud_run_sa_email
-  secret_id             = module.service_accounts.secret_id
+  service_account_email = module.service_accounts.game_stream_cloud_run_sa_email
+  igdb_client_id = module.service_accounts.igdb_client_id
+  igdb_secret_id = module.service_accounts.igdb_secret_id
 }
 
