@@ -1,7 +1,7 @@
 #!/bin/bash
 repo_location="us-central1-docker.pkg.dev"
 project_id="caesaraiapis"
-artifact_repo="palondomus"
+artifact_repo="caesaraiapis"
 image="caesaraigamestream"
 
 newv=$(head -c 32 /dev/urandom | sha256sum | cut -d' ' -f1)
