@@ -18,8 +18,8 @@ export NEWV=$newv
 docker compose build
 docker push $repo_location/$project_id/$artifact_repo/$image:$newv
 
-
-export TF_VAR_image="$artifact_repo/$image:$newv"
+internal_gcp_image="$artifact_repo/$image:$newv"
+export TF_VAR_image=
 cd deployment
 # Terraform Push Google Cloud
 terraform init
